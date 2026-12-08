@@ -32,6 +32,35 @@ function readNonEmptyString(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim().length > 0 ? value : undefined;
 }
 
+function loadServiceAccountFromEnv(): ServiceAccount | undefined {
+  const json = process.env.FIREBASE_SERVICE_ACCOUNT?.trim();
+  let raw: RawServiceAccount = {};
+  if (json) {
+    try {
+      raw = JSON.parse(json.startsWith('{') ? json : Buffer.from(json, 'base64').toString('utf-8'));
+    } catch {
+      throw new Error('FIREBASE_SERVICE_ACCOUNT must be valid JSON (or base64-encoded JSON).');
+    }
+  } else if (process.env.FIREBASE_PROJECT_ID) {
+    raw = {
+      projectId: process.env.FIREBASE_PROJECT_ID,
+      clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+      privateKey: process.env.FIREBASE_PRIVATE_KEY,
+    };
+  } else {
+    return undefined;
+  }
+  const projectId = readNonEmptyString(raw.project_id ?? raw.projectId);
+  const clientEmail = readNonEmptyString(raw.client_email ?? raw.clientEmail);
+  const privateKey = readNonEmptyString(raw.private_key ?? raw.privateKey)?.replace(/\\n/g, '\n');
+  if (!projectId || !clientEmail || !privateKey) {
+    throw new Error(
+      'Incomplete Firebase credentials in environment. Required: project_id, client_email, private_key.'
+    );
+  }
+  return { projectId, clientEmail, privateKey };
+}
+
 function loadServiceAccount(filePath: string): ServiceAccount {
   if (!existsSync(filePath)) {
     throw new Error(
@@ -84,7 +113,7 @@ function getOrInitializeFirebaseApp(): App {
     return getApp();
   }
 
-  const serviceAccount = loadServiceAccount(SERVICE_ACCOUNT_PATH);
+  const serviceAccount = loadServiceAccountFromEnv() ?? loadServiceAccount(SERVICE_ACCOUNT_PATH);
   const storageBucket = env.firebaseStorageBucket ?? `${serviceAccount.projectId}.firebasestorage.app`;
 
   return initializeApp({
