@@ -33,6 +33,7 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^5.6.3",
     "vite": "^6.0.0",
-    "vitest": "^3.2.7"
+    "vitest": "^3.2.7",
+    "wrangler": "^4.171.1"
   }
 }

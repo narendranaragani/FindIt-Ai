@@ -24,9 +24,11 @@ interface RawServiceAccount {
   privateKey?: unknown;
 }
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const SERVICE_ACCOUNT_PATH = path.resolve(__dirname, '../../serviceAccountKey.json');
+// Resolved lazily: only needed locally, and unavailable on Cloudflare Workers.
+function serviceAccountPath(): string {
+  const dirname = path.dirname(fileURLToPath(import.meta.url));
+  return path.resolve(dirname, '../../serviceAccountKey.json');
+}
 
 function readNonEmptyString(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim().length > 0 ? value : undefined;
@@ -113,7 +115,7 @@ function getOrInitializeFirebaseApp(): App {
     return getApp();
   }
 
-  const serviceAccount = loadServiceAccountFromEnv() ?? loadServiceAccount(SERVICE_ACCOUNT_PATH);
+  const serviceAccount = loadServiceAccountFromEnv() ?? loadServiceAccount(serviceAccountPath());
   const storageBucket = env.firebaseStorageBucket ?? `${serviceAccount.projectId}.firebasestorage.app`;
 
   return initializeApp({

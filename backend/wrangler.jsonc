@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "findit-ai-api",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-09-01",
+  "alias": {
+    "iconv-lite": "./worker/iconv-shim.js",
+    "firebase-admin/app": "./worker/firebase-lite.ts",
+    "firebase-admin/auth": "./worker/firebase-lite.ts",
+    "firebase-admin/firestore": "./worker/firebase-lite.ts",
+    "firebase-admin/storage": "./worker/firebase-lite.ts"
+  },
+  "compatibility_flags": ["nodejs_compat", "nodejs_compat_populate_process_env"],
+  "vars": {
+    "NODE_ENV": "production",
+    "CORS_ORIGIN": "https://findit-ai.findit-ai-backend.workers.dev",
+    "FIREBASE_STORAGE_BUCKET": "findit-ai-23304.firebasestorage.app",
+    "GEMINI_MODEL": "gemini-2.5-flash"
+  }
+  // Secrets (set with `wrangler secret put`): GEMINI_API_KEY, FIREBASE_SERVICE_ACCOUNT
+}

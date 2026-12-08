@@ -35,3 +35,8 @@ backend/.env
 # Dependencies and build output
 node_modules/
 backend/dist/
+
+# Cloudflare
+.wrangler/
+.wrangler-out/
+.dev.vars
