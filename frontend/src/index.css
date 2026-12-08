@@ -1,0 +1,110 @@
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand: teal */
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-200: #99f6e4;
+  --color-brand-300: #5eead4;
+  --color-brand-400: #2dd4bf;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-brand-800: #115e59;
+  --color-brand-900: #134e4a;
+
+  /* Ink: deep navy */
+  --color-ink-50: #f6f7f9;
+  --color-ink-100: #eceff3;
+  --color-ink-200: #dde2ea;
+  --color-ink-300: #c2cad6;
+  --color-ink-400: #8b97a9;
+  --color-ink-500: #5f6c80;
+  --color-ink-600: #455166;
+  --color-ink-700: #2f3a4e;
+  --color-ink-800: #1b2538;
+  --color-ink-900: #0f172a;
+
+  /* Semantic surfaces */
+  --color-surface: #ffffff;
+  --color-night: #0f172a;
+  --color-brand-hover: #0f766e;
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
+  --shadow-pop: 0 8px 24px rgb(15 23 42 / 0.12), 0 2px 6px rgb(15 23 42 / 0.06);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ink-50 font-sans text-ink-900 antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+  ::selection {
+    @apply bg-brand-200 text-ink-900;
+  }
+}
+
+/* Dark theme: the ink scale is inverted so existing ink-* utilities flip automatically. */
+.dark {
+  color-scheme: dark;
+  --color-surface: #111a2b;
+  --color-ink-50: #0a101c;
+  --color-ink-100: #162033;
+  --color-ink-200: #223048;
+  --color-ink-300: #34435e;
+  --color-ink-400: #70809a;
+  --color-ink-500: #95a2b8;
+  --color-ink-600: #adb8ca;
+  --color-ink-700: #c7cfdd;
+  --color-ink-800: #dde3ed;
+  --color-ink-900: #f1f4f9;
+
+  --color-brand-50: #0b2a29;
+  --color-brand-100: #0f3b39;
+  --color-brand-200: #115e59;
+  --color-brand-700: #2dd4bf;
+  --color-brand-800: #5eead4;
+
+  --color-red-50: #3a1316; --color-red-100: #4a171b; --color-red-200: #7f1d1d; --color-red-600: #f87171; --color-red-700: #fca5a5; --color-red-800: #fecaca;
+  --color-emerald-50: #0a2a20; --color-emerald-100: #0d3a2b; --color-emerald-200: #065f46; --color-emerald-600: #34d399; --color-emerald-700: #6ee7b7; --color-emerald-800: #a7f3d0;
+  --color-amber-50: #33240a; --color-amber-100: #44300c; --color-amber-200: #78500f; --color-amber-600: #fbbf24; --color-amber-700: #fcd34d; --color-amber-800: #fde68a;
+  --color-sky-50: #0a2233; --color-sky-100: #0c2f47; --color-sky-200: #0c4a6e; --color-sky-600: #38bdf8; --color-sky-700: #7dd3fc; --color-sky-800: #bae6fd;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35), 0 1px 3px rgb(0 0 0 / 0.3);
+  --shadow-pop: 0 12px 32px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.4);
+}
+
+/* Always-dark regions keep the light-theme ink scale so text on them stays legible. */
+.night-scope {
+  --color-ink-50: #f6f7f9; --color-ink-100: #eceff3; --color-ink-200: #dde2ea; --color-ink-300: #c2cad6; --color-ink-400: #8b97a9;
+  --color-ink-500: #5f6c80; --color-ink-600: #455166; --color-ink-700: #2f3a4e; --color-ink-800: #1b2538; --color-ink-900: #0f172a;
+}
+
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.animate-pop-in { animation: pop-in 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-fade-in { animation: fade-in 0.18s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
